@@ -59,3 +59,13 @@
    @apply bg-surface-border rounded-full hover:bg-content-muted;
   }
 }
+
+@layer components {
+ .footer-icon-label-wrapper {
+  @apply flex items-center gap-0.5 hover:bg-surface-border px-1 h-full cursor-pointer
+ }
+
+ .footer-label-transition {
+  @apply hover:text-brand-400 cursor-pointer transition-colors
+ }
+}

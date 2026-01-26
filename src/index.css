@@ -3,8 +3,6 @@
 
 @theme {
  --color-brand-400 : #4ade80;
- --color-brand-500: #22c55e;
- --color-brand-600: #16a34a;
 
  --color-surface-ground: var(--bg-main);
  --color-surface-panel: var(--bg-panel);
@@ -16,18 +14,24 @@
  --color-syntax-keyword: #ff7b72;
  --color-syntax-string: #a5d6ff;
  --color-syntax-func: #d2a8ff;
+ --color-syntax-var: #79c0ff;
+ --color-syntax-comment: #8b949e;
+
+ --color-win-red: #ff5f56;
+ --color-win-yellow: #ffbd2e;
+ --color-win-green: #27c93f;
 }
 
-@media (prefers-color-scheme: dark) {
- :root {
-  --bg-main: #ffffff;
-  --bg-panel: #f6f8fa;
-  --border-main: #d0d7de;
-  --text-main: #24292f;
-  --text-muted: #57606a;
-  --accent: #0969da;
- }
+
+:root {
+ --bg-main: #0d1117;     
+ --bg-panel: #161b22;    
+ --border-main: #30363d; 
+ --text-main: #c9d1d9;
+ --text-muted: #8b949e;
+ --text-brand : var(--color-brand-400);
 }
+
 
 @layer base {
  * {

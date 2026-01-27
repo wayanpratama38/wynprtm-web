@@ -1,4 +1,9 @@
-export default function BreadCrumb({ arrayOfText, separator }) {
+interface BreadCrumbProps {
+ arrayOfText : Array<string>;
+ separator : string;
+}
+
+export default function BreadCrumb({ arrayOfText, separator } : BreadCrumbProps) {
   const maxLength = arrayOfText.length;
   return (
     <>

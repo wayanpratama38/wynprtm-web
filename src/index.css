@@ -3,6 +3,7 @@
 
 @theme {
  --color-brand-400 : #4ade80;
+ --color-brand-800 : #236d3e;
 
  --color-surface-ground: var(--bg-main);
  --color-surface-panel: var(--bg-panel);
@@ -20,6 +21,21 @@
  --color-win-red: #ff5f56;
  --color-win-yellow: #ffbd2e;
  --color-win-green: #27c93f;
+
+ --color-chip-red-bg :#2d1616;
+ --color-chip-red-text :#ff7b72;
+
+ --color-chip-yellow-bg :#2b2111;
+ --color-chip-yellow-text :#ffbd2e;
+
+ --color-chip-green-bg :#102316;
+ --color-chip-green-text :#4ade80;
+
+ --color-chip-orange-bg: #2d1d11;
+ --color-chip-orange-text: #ffa657;
+
+ --color-chip-purple-bg : #1b162d ;
+ --color-chip-purple-text : #d2a8ff;
 }
 
 
@@ -45,7 +61,7 @@
  }
 
  h1, h2, h3 { 
-  @apply font-bold text-brand-400;
+  @apply font-bold;
  }
 
  /* Custom Scrollbar for IDE feel */
@@ -66,6 +82,26 @@
  }
 
  .footer-label-transition {
-  @apply hover:text-brand-400 cursor-pointer transition-colors
+  @apply hover:text-brand-400 cursor-pointer transition-colors;
  }
+
+ .pane-header {
+  @apply flex items-center justify-between p-3 border-b border-surface-border bg-surface-panel sticky top-0 z-10 select-none;
+ }
+ .section-header-wrapper {
+  @apply flex items-center gap-2 mb-3;
+ }
+ .h4-custom {
+  @apply font-mono font-bold text-content-muted uppercase;
+ }
+
+ .code-tag-chip {
+  @apply px-1.5 py-0.5 text-[10px] font-mono font-medium;
+ }
+
+ .custom-action-button {
+  @apply text-[10px] font-bold border border-surface-border px-2 py-1 hover:bg-surface-panel hover:text-white transition-colors uppercase
+ }
+
+
 }

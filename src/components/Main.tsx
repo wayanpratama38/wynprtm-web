@@ -228,7 +228,7 @@ export default function Main() {
          <h1 className="font-bold text-main mb-1 ">Wynprtm</h1>
          <p className="text-brand-400 text-[12px] font-mono mb-2">&lt;Lifetime Student /&gt;</p>
          <div className="flex gap-2">
-          <a className="custom-action-button" href="../assets/resume.pdf" download="wynprtm_resume.pdf" target="_blank">resume</a>
+          <a className="custom-action-button" href="/resume.pdf" download="wynprtm_resume.pdf" target="_blank" rel="noopener noreferrer">resume</a>
           <a className="custom-action-button" href="https://www.linkedin.com/in/wynprtm/" target="_blank">linkedIn</a>
           <a className="custom-action-button" href="https://github.com/wayanpratama38" target="_blank">Github</a>
         </div>

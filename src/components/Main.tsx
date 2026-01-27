@@ -23,7 +23,7 @@ const techStack = [
   id : 1,
   icon : javascript,
   text : 'Javascript',
-  color : 'keyword' 
+  color : 'keyword'  
  },
  {
   id : 2,
@@ -68,7 +68,7 @@ const techStack = [
   color : 'func' 
  }
 
-]
+] as const;
 
 const achivement = [
  {
@@ -152,7 +152,7 @@ const projects = [
   ],
   href : 'https://github.com/SoundMood'
  }
-]
+] as const;
 
 const blogs = [
  {
@@ -199,7 +199,7 @@ const blogs = [
   title : 'Revisit Monster Hunter Series',
   desc : 'Seperti comfort food, series ini bikin kembali terus entah di waktu atau masa apapun, selalu menyenangkan dan menjadi fase yang ditunggu dalam hidup.'
  }
-]
+] as const;
 
 
 export default function Main() {

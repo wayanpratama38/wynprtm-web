@@ -1,13 +1,54 @@
-const TechStackCard = ({text,icon,color}) => {
- const colorMap = {
+interface TechStackProps {
+ text : string;
+ icon : string;
+ color : colorVariant;
+}
+
+interface AchivementCardProps {
+ title : string;
+ desc : string;
+ icon : string;
+ href : string;
+}
+
+
+interface TagsProps {
+ tag : string;
+ color : chipVariant;
+}
+
+interface ArticleCardProps { 
+ image : string;
+ icon : string;
+ title : string;
+ desc : string;
+ tags : readonly TagsProps[];
+ href : string;
+}
+
+// tags,readingtime,title,desc
+interface BlogNotesProps { 
+ tags : readonly TagsProps[];
+ readingtime : number;
+ title : string;
+ desc : string;
+}
+
+type colorVariant = 'keyword' | 'var' | 'func' | 'string' | 'comment';
+type chipVariant = 'brand' | 'green' | 'yellow' | 'red' | 'purple';
+
+const TechStackCard = ({text,icon,color} : TechStackProps)  => {
+ const colorMap : Record<colorVariant, string> = {
   keyword : 'hover:border-syntax-keyword/50',
   var : 'hover:border-syntax-var/50',
   func : 'hover:border-syntax-func/50',
   string : 'hover:border-syntax-string/50',
   comment : 'hover:border-syntax-comment/50'  
  }
+
+ const colorClass = colorMap[color];
  return (
-  <div className={`flex items-center gap-2 bg-surface-panel p-2 border border-surface-border ${colorMap[color]} transition-colors`}>
+  <div className={`flex items-center gap-2 bg-surface-panel p-2 border border-surface-border ${colorClass} transition-colors`}>
     <img src={icon} className="h-3"/>
     <span className="text-xs font-mono">{text}</span>
   </div>
@@ -15,7 +56,7 @@ const TechStackCard = ({text,icon,color}) => {
 }
 
 
-const AchivementCard = ({title,desc,icon,href}) => {
+const AchivementCard = ({title,desc,icon,href} : AchivementCardProps) => {
  return (
   <a href={href} target="_blank" >
   <div className="border border-surface-border p-3 hover:bg-surface-panel/40 transition-all flex gap-3 group items-center">
@@ -29,7 +70,7 @@ const AchivementCard = ({title,desc,icon,href}) => {
  )
 }
 
-const TagChip = ({tag,color}) => {
+const TagChip = ({tag,color} : TagsProps) => {
  const colorMap = {
   brand : "text-brand-400",
   green : 'text-chip-green-text',
@@ -44,7 +85,7 @@ const TagChip = ({tag,color}) => {
 }
 
 
-const ArticleCard = ({image,icon,title,desc, tags, href}) => {
+const ArticleCard = ({image,icon,title,desc, tags, href} : ArticleCardProps) => {
  return(
   <article  className="group border border-surface-border p-0 hover:border-brand-400/50 transition-color bg-surface-panel/20 cursor-pointer overflow-hidden">
    <a href={href} target="_blank">
@@ -56,8 +97,8 @@ const ArticleCard = ({image,icon,title,desc, tags, href}) => {
     </div>
     <p className="text-xs text-content-base mb-3 leading-relaxed">{desc}</p>
     <div className="flex flex-wrap gap-1.5">
-      {tags.map((tag)=>(
-       <TagChip key={tag.id} tag={tag.tag} color={tag.color} />
+      {tags.map((tag,index)=>(
+       <TagChip key={`${tag.tag}-${index}`} tag={tag.tag} color={tag.color} />
       ))}
     </div>
    </div>
@@ -66,13 +107,13 @@ const ArticleCard = ({image,icon,title,desc, tags, href}) => {
  )
 }
 
-const BlogNotesCard = ({tags,readingtime,title,desc}) => {
+const BlogNotesCard = ({tags,readingtime,title,desc} : BlogNotesProps) => {
  return (
   <a className="block border border-surface-border p-4 hover:border-l-brand-400 hover:border-l-[3px] transition-all bg-surface-panel/10 group cursor-pointer">
    <div className="flex justify-between items-start mb-2">
     <div className="flex gap-1">
-     {tags.map((tag)=>(
-      <TagChip key={tag.id} tag={tag.tag} color={tag.color} />
+     {tags.map((tag,index)=>(
+      <TagChip key={`${tag.tag}-${index}`} tag={tag.tag} color={tag.color} />
      ))}
     </div>
     <span className="code-tag-chip text-content-muted font-mono">{readingtime}min read</span>

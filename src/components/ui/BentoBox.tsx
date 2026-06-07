@@ -32,6 +32,7 @@ interface BlogNotesProps {
  readingtime : number;
  title : string;
  desc : string;
+ href?: string;
 }
 
 type colorVariant = 'keyword' | 'var' | 'func' | 'string' | 'comment';
@@ -107,9 +108,9 @@ const ArticleCard = ({image,icon,title,desc, tags, href} : ArticleCardProps) => 
  )
 }
 
-const BlogNotesCard = ({tags,readingtime,title,desc} : BlogNotesProps) => {
- return (
-  <a className="block border border-surface-border p-4 hover:border-l-brand-400 hover:border-l-[3px] transition-all bg-surface-panel/10 group cursor-pointer">
+const BlogNotesCard = ({tags,readingtime,title,desc,href} : BlogNotesProps) => {
+ const content = (
+  <>
    <div className="flex justify-between items-start mb-2">
     <div className="flex gap-1">
      {tags.map((tag,index)=>(
@@ -120,8 +121,22 @@ const BlogNotesCard = ({tags,readingtime,title,desc} : BlogNotesProps) => {
    </div>
    <h4 className="font-bold text-sm text-content-base mb-1 group-hover:text-brand-400 transition-colors">{title}</h4>
    <p className="text-xs text-content-muted line-clamp-3 leading-relaxed">{desc}</p>
-  </a>
- )
+  </>
+ );
+
+ if (href) {
+  return (
+   <a href={href} className="block border border-surface-border p-4 hover:border-l-brand-400 hover:border-l-[3px] transition-all bg-surface-panel/10 group cursor-pointer">
+    {content}
+   </a>
+  );
+ }
+
+ return (
+  <div className="border border-surface-border p-4 hover:border-l-brand-400 hover:border-l-[3px] transition-all bg-surface-panel/10 group cursor-pointer">
+   {content}
+  </div>
+ );
 }
 
 

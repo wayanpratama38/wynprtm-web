@@ -100,8 +100,41 @@
  }
 
  .custom-action-button {
-  @apply text-[10px] font-bold border border-surface-border px-2 py-1 hover:bg-surface-panel hover:text-white transition-colors uppercase
+   @apply text-[10px] font-bold border border-surface-border px-2 py-1 hover:bg-surface-panel hover:text-white transition-colors uppercase
  }
 
+ /* Blog content markdown styling */
+ .blog-content {
+   color: var(--text-main);
+ }
 
-}
+ .blog-content pre {
+   background: var(--bg-panel) !important;
+   border: 1px solid var(--border-main);
+   border-radius: 6px;
+   padding: 1rem;
+   overflow-x: auto;
+ }
+
+ .blog-content pre code {
+   background: transparent !important;
+   padding: 0 !important;
+   border: none !important;
+   font-size: 0.85rem;
+ }
+
+ .blog-content img {
+   max-width: 100%;
+   border-radius: 6px;
+   border: 1px solid var(--border-main);
+ }
+
+ .blog-content strong {
+   color: var(--text-main);
+ }
+
+ .blog-content em {
+   color: var(--text-muted);
+ }
+
+ }

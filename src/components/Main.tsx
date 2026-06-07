@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowUpDown, Award, CirclePile, Ellipsis, FolderOpenDot, Info, NotebookPen, Search } from "lucide-react";
 import profilePic from '../assets/profile.jpg';
 import javascript from '../assets/tech-stack/javascript.svg'
@@ -157,6 +158,7 @@ const projects = [
 const blogs = [
  {
   id : 1,
+  slug: 'kenapa-javascript',
   tags : [
    {
     id : 1,
@@ -175,6 +177,7 @@ const blogs = [
  },
  {
   id : 2,
+  slug: 'hidup-membosankan',
   tags : [
    {
     id : 1,
@@ -188,6 +191,7 @@ const blogs = [
  },
  {
   id : 3,
+  slug: 'revisit-monster-hunter',
   tags : [
    {
     id : 1,
@@ -301,8 +305,10 @@ export default function Main() {
       </div>
     </div>
     <div className="flex-1 overflow-y-auto p-4 space-y-6">
-      {blogs.map((blog)=>(
-       <BlogNotesCard key={blog.id} tags={blog.tags} readingtime={blog.readingtime} desc={blog.desc} title={blog.title}/>
+      {blogs.map((blog)=> (
+       <Link key={blog.id} to={`/blog/${blog.slug}`}>
+        <BlogNotesCard href={`/blog/${blog.slug}`} tags={blog.tags} readingtime={blog.readingtime} desc={blog.desc} title={blog.title}/>
+       </Link>
       ))}
     <div className="h-px bg-surface-border w-full"></div>
     </div>
